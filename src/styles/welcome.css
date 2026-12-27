@@ -1,0 +1,253 @@
+.welcome,
+.workspace {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 56px);
+  min-height: calc(100svh - 56px);
+}
+.welcome:before,
+.workspace:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: 526px;
+  border-bottom-left-radius: 114px;
+  background: var(--smoke);
+}
+.welcome:before {
+  background: var(--smoke) url('../images/pattern.svg') repeat-x center 2px;
+}
+.welcome:after {
+  content: '';
+  position: absolute;
+  top: 572px;
+  left: max(calc(50% - 415px), 8%);
+  height: 128px;
+  width: 204px;
+  z-index: -1;
+  background: url('../images/pair.svg') no-repeat center/contain;
+}
+.welcomeInner {
+  display: grid;
+  grid-template-columns: 1fr 436px;
+  align-items: center;
+  max-width: 1060px;
+  padding-top: 117px;
+  padding-bottom: 110px;
+  margin: 0 auto;
+}
+.titleBlock {
+  justify-self: start;
+  margin: 0 0 34px 119px;
+  color: var(--ink);
+}
+.titleBlock h1 {
+  font-size: 102px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 900;
+}
+.titleBlock p {
+  margin: 10px 0 0 72px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #52555f;
+  font-size: 16px;
+  font-weight: 600;
+}
+.authCard {
+  border-radius: 30px;
+  background: white;
+  box-shadow: var(--shadow);
+  padding: 51px 85px 23px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.authCard > p {
+  max-width: 259px;
+  line-height: 1.2;
+}
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 122px;
+  height: 40px;
+  border-radius: 26px;
+  margin: 20px auto 28px;
+  background: #f6f7fb;
+  box-shadow: 1px 2px 3px #646d862e;
+  font-size: 14px;
+  font-weight: 500;
+  color: #32343c;
+}
+.google:hover {
+  background: #eceef7;
+}
+.loginField {
+  display: block;
+  color: #22242d;
+  font-weight: 500;
+  font-size: 12px;
+}
+.authCard p + .loginField {
+  margin-top: 20px;
+}
+.loginField input {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  background: #f6f7fb;
+  height: 52px;
+  margin-top: 10px;
+  width: 100%;
+  padding: 0 20px;
+  border-radius: 30px;
+  letter-spacing: 0.04em;
+  color: #52555f;
+}
+.loginField input:focus {
+  box-shadow: 0 0 0 2px #f6a96c;
+}
+.loginField input[type='password'] {
+  letter-spacing: 0.18em;
+}
+.loginField input[type='password']::placeholder {
+  font-size: 18px;
+  color: #52555f;
+}
+.loginField small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.3;
+  min-height: 25px;
+  padding-top: 4px;
+}
+.loginField b,
+.loginField small {
+  color: #b32832;
+}
+.authCard .buttonRow {
+  margin-top: 4px;
+}
+.authCard .formError {
+  font-size: 12px;
+  margin: 0 0 13px;
+}
+.demoLink {
+  display: block;
+  margin: 17px auto 0;
+  color: #575c6a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.authCard .profileNote {
+  font-size: 10.5px;
+  text-align: center;
+  line-height: 1.35;
+  margin: 10px auto 0;
+  color: #676d7a;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 1440px) {
+  .welcomeInner {
+    max-width: 1110px;
+    padding-top: clamp(112px, 14vh, 178px);
+  }
+  .welcome:before {
+    height: clamp(526px, 63vh, 630px);
+  }
+  .welcome:after {
+    top: clamp(572px, 68vh, 696px);
+  }
+}
+@media (max-width: 1199px) {
+  .welcomeInner {
+    width: 90%;
+  }
+  .titleBlock {
+    margin-left: 7%;
+  }
+  .titleBlock h1 {
+    font-size: 8.6vw;
+  }
+}
+@media (max-width: 991px) {
+  .welcomeInner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 60px;
+    padding-top: 86px;
+    padding-bottom: 110px;
+  }
+  .welcome:before {
+    background-position: 30% -56px;
+  }
+  .welcome:after {
+    left: 6%;
+    top: auto;
+    bottom: 15px;
+  }
+  .titleBlock {
+    margin: 0;
+    justify-self: center;
+  }
+  .titleBlock h1 {
+    font-size: 92px;
+  }
+  .titleBlock p {
+    margin-left: 55px;
+  }
+  .authCard {
+    width: 436px;
+  }
+}
+@media (max-width: 767px) {
+  .welcomeInner {
+    width: 100%;
+    padding: 76px 20px 86px;
+    gap: 43px;
+  }
+  .welcome:before {
+    height: 314px;
+    border-bottom-left-radius: 75px;
+    background-size: 910px auto;
+    background-position: 11% -38px;
+  }
+  .welcome:after {
+    height: 85px;
+    width: 142px;
+    left: 8%;
+    bottom: 6px;
+  }
+  .titleBlock h1 {
+    font-size: clamp(58px, 15vw, 80px);
+  }
+  .titleBlock p {
+    margin: 5px 0 0 25px;
+    font-size: 13px;
+  }
+  .authCard {
+    width: min(100%, 405px);
+    padding: 34px clamp(20px, 7vw, 46px) 25px;
+  }
+  .authCard > p {
+    max-width: 100%;
+  }
+  .authCard .button {
+    width: 50%;
+    padding: 0 3px;
+    font-size: 11px;
+  }
+  .loginField input {
+    font-size: 16px;
+  }
+  .google {
+    margin: 20px auto 28px;
+  }
+}

@@ -13,7 +13,7 @@
     "check": "prettier --check src tests *.html *.js && npm test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/roboto": "^6.0.1",
     "lucide-react": "^1.96.0",
     "modern-normalize": "^3.0.1",
     "react": "^19.3.1",
