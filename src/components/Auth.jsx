@@ -1,8 +1,10 @@
+import { useUI } from '../UI';
 import { useRef, useState } from 'react';
 import { openProfile } from '../lib/profile';
 import GoogleSignIn from './GoogleSignIn';
 
 export default function Auth({ onStart, onDemo }) {
+  const { t } = useUI();
   const [errors, setErrors] = useState({});
   const [busy, working] = useState(false);
   const pending = useRef(false);
@@ -44,11 +46,19 @@ export default function Auth({ onStart, onDemo }) {
           <h1>InvestIQ</h1>
           <p>Smart Finance</p>
         </div>
-        <form className="authCard" noValidate onSubmit={submit} aria-label="Вхід і реєстрація">
+        <form
+          className="authCard"
+          noValidate
+          onSubmit={submit}
+          aria-label={t('Вхід і реєстрація')}
+        >
           <GoogleSignIn onLogin={login} onDemo={onDemo} busy={busy} />
-          <p>Локальний профіль з електронною поштою та окремим паролем</p>
+          <p>{t('Локальний профіль з електронною поштою та окремим паролем')}</p>
           <label className="loginField">
-            <span>{errors.email && <b>*</b>}Електронна пошта:</span>
+            <span>
+              {errors.email && <b>*</b>}
+              {t('Електронна пошта')}:
+            </span>
             <input
               name="email"
               placeholder="your@email.com"
@@ -60,10 +70,13 @@ export default function Auth({ onStart, onDemo }) {
               aria-describedby="email-message"
               onInput={() => setErrors({ ...errors, email: '', form: '' })}
             />
-            <small id="email-message">{errors.email}</small>
+            <small id="email-message">{t(errors.email)}</small>
           </label>
           <label className="loginField">
-            <span>{errors.password && <b>*</b>}Пароль:</span>
+            <span>
+              {errors.password && <b>*</b>}
+              {t('Пароль')}:
+            </span>
             <input
               name="password"
               placeholder="••••••••"
@@ -75,26 +88,26 @@ export default function Auth({ onStart, onDemo }) {
               aria-describedby="password-message"
               onInput={() => setErrors({ ...errors, password: '', form: '' })}
             />
-            <small id="password-message">{errors.password}</small>
+            <small id="password-message">{t(errors.password)}</small>
           </label>
           {errors.form && (
             <p className="formError" role="alert">
-              {errors.form}
+              {t(errors.form)}
             </p>
           )}
           <div className="buttonRow">
             <button type="submit" className="button orange" disabled={busy} value="login">
-              Увійти
+              {t('Увійти')}
             </button>
             <button type="submit" className="button soft" disabled={busy} value="register">
-              Реєстрація
+              {t('Реєстрація')}
             </button>
           </div>
           <button type="button" className="demoLink" disabled={busy} onClick={onDemo}>
-            Демо без реєстрації
+            {t('Демо без реєстрації')}
           </button>
           <p className="profileNote">
-            Записи зберігаються лише в цьому браузері. Не вводьте тут пароль від пошти.
+            {t('Записи зберігаються лише в цьому браузері. Не вводьте тут пароль від пошти.')}
           </p>
         </form>
       </div>

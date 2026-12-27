@@ -1,7 +1,7 @@
 {
   "name": "investiq",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "start": "vite",
@@ -14,14 +14,24 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^6.0.1",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/ukr": "^1.0.0",
+    "fflate": "^0.8.4",
     "idb-keyval": "^6.3.0",
     "jose": "^6.3.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.96.0",
     "modern-normalize": "^3.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
+    "@expo-google-fonts/roboto": "^0.4.1",
+    "@fawazahmed0/currency-api": "2026.12.27",
+    "@resvg/resvg-js": "^2.6.2",
     "@vitejs/plugin-react": "^5.2.0",
     "fake-indexeddb": "^6.2.9",
     "prettier": "^3.10.3",

@@ -1,3 +1,4 @@
+import { appAssets } from './assets.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
@@ -33,7 +34,9 @@ export default defineConfig(({ mode }) => {
     throw new Error('VITE_GOOGLE_CLIENT_ID must be the public OAuth Web client ID.');
   return {
     base: './',
-    plugins: [loadPartials(), react()],
+    appType: 'mpa',
+    publicDir: '.static',
+    plugins: [appAssets(), loadPartials(), react()],
     build: {
       rollupOptions: {
         input: {

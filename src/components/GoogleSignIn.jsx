@@ -1,3 +1,4 @@
+import { useUI } from '../UI';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import google from '../images/google.svg';
 import Modal from './Modal';
@@ -33,6 +34,7 @@ function identityServices() {
 }
 
 export default function GoogleSignIn({ onLogin, onDemo, busy }) {
+  const { t, lang } = useUI();
   const button = useRef(null);
   const [info, setInfo] = useState(false);
   const [state, setState] = useState('loading');
@@ -71,7 +73,7 @@ export default function GoogleSignIn({ onLogin, onDemo, busy }) {
           shape: 'pill',
           theme: 'outline',
           size: 'large',
-          locale: 'uk',
+          locale: lang,
           width: Math.min(230, target.clientWidth),
         });
         setState('ready');
@@ -83,11 +85,11 @@ export default function GoogleSignIn({ onLogin, onDemo, busy }) {
       active = false;
       target.replaceChildren();
     };
-  }, [attempt]);
+  }, [attempt, lang]);
   if (!enabled)
     return (
       <>
-        <p>Вхід через Google ще не налаштовано</p>
+        <p>{t('Вхід через Google ще не налаштовано')}</p>
         <button
           className="google"
           type="button"
@@ -100,30 +102,27 @@ export default function GoogleSignIn({ onLogin, onDemo, busy }) {
         </button>
         {info && (
           <Modal
-            title="Вхід через Google"
-            yes="Відкрити демо"
-            no="Назад"
+            title={t('Вхід через Google')}
+            yes={t('Відкрити демо')}
+            no={t('Назад')}
             onConfirm={onDemo}
             onClose={() => setInfo(false)}
             wide
           >
-            <p>
-              Поки власник налаштовує вхід через Google, можна спробувати демо або створити
-              локальний профіль з окремим паролем.
-            </p>
+            <p>{t('Спробуйте демо або створіть локальний профіль з окремим паролем.')}</p>
           </Modal>
         )}
       </>
     );
   return (
     <>
-      <p>Увійдіть за допомогою акаунта Google</p>
+      <p>{t('Увійдіть за допомогою акаунта Google')}</p>
       <div className="googleArea" inert={busy}>
         <div ref={button} className="googleTarget" />
-        {state === 'loading' && <span role="status">Завантаження Google…</span>}
+        {state === 'loading' && <span role="status">{t('Завантаження Google…')}</span>}
         {state === 'error' && (
           <div role="alert">
-            Не вдалося завантажити Google.
+            {t('Не вдалося завантажити Google.')}
             <button
               type="button"
               onClick={() => {
@@ -131,7 +130,7 @@ export default function GoogleSignIn({ onLogin, onDemo, busy }) {
                 retry((value) => value + 1);
               }}
             >
-              Спробувати ще раз
+              {t('Спробувати ще раз')}
             </button>
           </div>
         )}
