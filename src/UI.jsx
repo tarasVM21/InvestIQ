@@ -59,6 +59,10 @@ export function UIProvider({ children }) {
   }, [lang, dark]);
   async function refresh() {
     if (status === 'loading') return;
+    if (navigator.onLine === false) {
+      setStatus('offline');
+      return;
+    }
     setStatus('loading');
     for (const url of [
       'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
