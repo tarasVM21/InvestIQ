@@ -29,7 +29,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        board: resolve('board.html'),
+        site: resolve('index.html'),
       },
     },
   },

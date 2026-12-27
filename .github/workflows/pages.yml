@@ -60,7 +60,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/output"
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C "$RUNNER_TEMP/output"
-          test -f "$RUNNER_TEMP/output/board.html"
+          test -f "$RUNNER_TEMP/output/index.html"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"
