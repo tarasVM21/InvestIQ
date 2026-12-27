@@ -55,5 +55,40 @@ export function demoBook() {
     add('expense', 'Покупки', 'Продукти', value, i + 1);
     add('income', 'Моя зарплата', 'Зарплата', [25500, 25500, 20000, 20000, 18000][i], i + 1);
   });
-  return setBalance({ entries, opening: 0 }, 5500000);
+  return setBalance({ ...demoExtras(), entries, opening: 0 }, 5500000);
+}
+export function demoExtras() {
+  const month = thisMonth();
+  return {
+    limits: { [month]: { Продукти: 600000, Транспорт: 350000, Розваги: 200000 } },
+    goals: [
+      { id: 'travel', name: 'Подорож', amount: 2500000, saved: 1550000, demo: true },
+      { id: 'laptop', name: 'Ноутбук', amount: 4500000, saved: 1260000, demo: true },
+    ],
+    bills: [
+      {
+        id: 'net',
+        name: 'Інтернет',
+        date: month + '-05',
+        amount: 35000,
+        category: 'Комуналка, зв’язок',
+        repeat: true,
+        demo: true,
+      },
+      {
+        id: 'gym',
+        name: 'Спортзал',
+        date: month + '-28',
+        amount: 90000,
+        category: 'Спорт, хобі',
+        repeat: true,
+        demo: true,
+      },
+    ],
+    positions: [
+      { id: 'coin', symbol: 'BTC', cost: 41500, units: 0.012 },
+      { id: 'gold', symbol: 'XAU', cost: 2810, units: 0.14 },
+      { id: 'stock', symbol: 'DEMO', cost: 85, price: 92, units: 3 },
+    ],
+  };
 }

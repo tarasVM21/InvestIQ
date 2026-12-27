@@ -1,8 +1,10 @@
+import { useUI } from '../UI';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { categories } from '../lib/money';
 
 export default function Category({ kind, selected, onChoose }) {
+  const { t } = useUI();
   const choices = categories[kind];
   const title = kind === 'expense' ? 'Категорія товару' : 'Категорія прибутку';
   const [expanded, open] = useState(false);
@@ -56,7 +58,7 @@ export default function Category({ kind, selected, onChoose }) {
         className={selected ? 'chosen' : ''}
         role="combobox"
         aria-controls="list"
-        aria-label={title}
+        aria-label={t(title)}
         aria-expanded={expanded}
         aria-activedescendant={expanded ? 'option-' + position : undefined}
         onKeyDown={key}
@@ -65,14 +67,14 @@ export default function Category({ kind, selected, onChoose }) {
           open(!expanded);
         }}
       >
-        <span>{selected || title}</span>
+        <span>{t(selected || title)}</span>
         <ChevronDown size={17} />
       </button>
-      <ul id="list" hidden={!expanded} role="listbox" aria-label={title}>
+      <ul id="list" hidden={!expanded} role="listbox" aria-label={t(title)}>
         {choices.map((option, i) => (
           <li
             id={'option-' + i}
-            key={option}
+            key={t(option)}
             role="option"
             aria-selected={selected === option}
             className={i === position ? 'highlight' : ''}
@@ -80,7 +82,7 @@ export default function Category({ kind, selected, onChoose }) {
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => accept(option)}
           >
-            {option}
+            {t(option)}
           </li>
         ))}
       </ul>

@@ -1,3 +1,4 @@
+import { useUI } from '../UI';
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
@@ -11,6 +12,7 @@ export default function Modal({
   no = 'Ні',
   wide = false,
 }) {
+  const { t } = useUI();
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -28,17 +30,17 @@ export default function Modal({
       aria-labelledby="modal-heading"
     >
       <div className="dialogBody">
-        <button type="button" className="close" onClick={onClose} aria-label="Закрити">
+        <button type="button" className="close" onClick={onClose} aria-label={t('Закрити')}>
           <X size={21} />
         </button>
         <h2 id="modal-heading">{title}</h2>
         {children}
         <div className="buttonRow">
           <button type="button" className="button orange" onClick={onConfirm}>
-            {yes}
+            {t(yes)}
           </button>
           <button type="button" className="button outline" onClick={onSecondary}>
-            {no}
+            {t(no)}
           </button>
         </div>
       </div>

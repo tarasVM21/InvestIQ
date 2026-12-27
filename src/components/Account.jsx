@@ -1,3 +1,4 @@
+import { useUI } from '../UI';
 import { useState } from 'react';
 import { ChevronDown, LogOut } from 'lucide-react';
 import Modal from './Modal';
@@ -23,8 +24,9 @@ function Avatar({ session }) {
 }
 
 export default function Account({ session, askLogout }) {
+  const { t } = useUI();
   const [visible, show] = useState(false);
-  const title = session.demo ? 'Демонстраційний профіль' : 'Мій профіль';
+  const title = t(session.demo ? 'Демонстраційний профіль' : 'Мій профіль');
   function leave() {
     show(false);
     askLogout();
@@ -42,8 +44,8 @@ export default function Account({ session, askLogout }) {
         <span className="visuallyHidden">{title}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
-      <button type="button" aria-label="Вийти" className="logout" onClick={askLogout}>
-        <span>Вийти</span>
+      <button type="button" aria-label={t('Вийти')} className="logout" onClick={askLogout}>
+        <span>{t('Вийти')}</span>
         <LogOut size={20} aria-hidden="true" />
       </button>
       {visible && (
@@ -51,8 +53,8 @@ export default function Account({ session, askLogout }) {
           title={title}
           onClose={() => show(false)}
           onConfirm={() => show(false)}
-          yes="Гаразд"
-          no="Вийти"
+          yes={t('Гаразд')}
+          no={t('Вийти')}
           onSecondary={leave}
           wide
         >
@@ -62,16 +64,16 @@ export default function Account({ session, askLogout }) {
             {session.email && <bdi>{session.email}</bdi>}
             <span>
               {session.demo
-                ? 'Тестові дані'
+                ? t('Тестові дані')
                 : session.provider === 'google'
-                  ? 'Вхід через Google'
-                  : 'Локальний профіль'}
+                  ? t('Вхід через Google')
+                  : t('Локальний профіль')}
             </span>
           </div>
           <p>
             {session.demo
-              ? 'Демо зберігає приклади окремо від ваших записів.'
-              : 'Ваші операції зберігаються тільки в цьому браузері.'}
+              ? t('Демо зберігає приклади окремо від ваших записів.')
+              : t('Ваші операції зберігаються тільки в цьому браузері.')}
           </p>
         </Modal>
       )}
