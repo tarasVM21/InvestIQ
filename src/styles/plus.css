@@ -225,7 +225,7 @@ html[data-theme='dark'] .workspace::before {
 }
 .prefs {
   border-radius: 16px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
 }
 .plain {

@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => {
     throw new Error('VITE_GOOGLE_CLIENT_ID must be the public OAuth Web client ID.');
   return {
     base: './',
+    appType: 'mpa',
     publicDir: '.static',
     plugins: [appAssets(), loadPartials(), react()],
     build: {
