@@ -34,12 +34,12 @@ export default function Account({ session, askLogout }) {
       <button
         type="button"
         className="profile"
-        aria-label={session.name + ' — ' + title}
         aria-haspopup="dialog"
         onClick={() => show(true)}
       >
         <Avatar session={session} />
         <span className="username">{session.name}</span>
+        <span className="visuallyHidden">{title}</span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
       <button type="button" aria-label="Вийти" className="logout" onClick={askLogout}>
