@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LogOut } from 'lucide-react';
+import Account from './components/Account';
 import Auth from './components/Auth';
 import Workspace from './components/Workspace';
 import Modal from './components/Modal';
@@ -55,6 +55,7 @@ export default function App() {
   }
   function logout() {
     if (saving) return;
+    if (account.session.provider === 'google') window.google?.accounts?.id?.disableAutoSelect();
     confirmExit(false);
     setAccount(null);
     setReport(false);
@@ -62,7 +63,6 @@ export default function App() {
     history.replaceState(null, '', location.pathname);
     window.scrollTo(0, 0);
   }
-  const name = account?.session.name;
   return (
     <>
       <header className="top">
@@ -74,16 +74,7 @@ export default function App() {
           >
             InvestIQ
           </a>
-          {account && (
-            <div className="user">
-              <span className="avatar">{name[0].toUpperCase()}</span>
-              <span className="username">{name}</span>
-              <button aria-label="Вийти" className="logout" onClick={() => confirmExit(true)}>
-                <span>Вийти</span>
-                <LogOut size={20} />
-              </button>
-            </div>
-          )}
+          {account && <Account session={account.session} askLogout={() => confirmExit(true)} />}
         </div>
       </header>
       {fault && (

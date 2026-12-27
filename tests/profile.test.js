@@ -25,6 +25,9 @@ test('A local profile restores only its own ledger after sign-in', async (t) => 
   await persist(session, changed);
   const reopened = await openProfile(email.toUpperCase(), password, false);
   assert.deepEqual(reopened.book, changed);
+  assert.equal(reopened.session.email, email);
+  assert.equal(reopened.session.provider, 'local');
+  assert.equal(JSON.stringify([...saved]).includes(email), false);
   await assert.rejects(openProfile(email, 'incorrect', false), /Неправильний пароль/);
   await assert.rejects(openProfile(email, password, true), /профіль уже є/);
   await assert.rejects(openProfile('other@example.test', password, false), /не знайдено/);
