@@ -52,7 +52,8 @@ export default function Auth({ onStart, onDemo }) {
           onSubmit={submit}
           aria-label={t('Вхід і реєстрація')}
         >
-          <GoogleSignIn onLogin={login} onDemo={onDemo} busy={busy} />
+          <p className="syncHint">{t('Один журнал на телефоні та ноутбуці')}</p>
+          <GoogleSignIn working={working} busy={busy} />
           <p>{t('Локальний профіль з електронною поштою та окремим паролем')}</p>
           <label className="loginField">
             <span>
@@ -107,7 +108,9 @@ export default function Auth({ onStart, onDemo }) {
             {t('Демо без реєстрації')}
           </button>
           <p className="profileNote">
-            {t('Записи зберігаються лише в цьому браузері. Не вводьте тут пароль від пошти.')}
+            {t(
+              'Локальний профіль зберігає записи в цьому браузері. Не вводьте пароль від пошти.',
+            )}
           </p>
         </form>
       </div>

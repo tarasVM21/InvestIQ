@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { Wallet, ChartNoAxesColumn, CalendarRange, ChartPie, Sparkles } from 'lucide-react';
+import Cloud from './components/Cloud';
+import { enabled, watchAuth, leave } from './lib/cloud';
 import Account from './components/Account';
 import Auth from './components/Auth';
 import Workspace from './components/Workspace';
@@ -30,12 +32,59 @@ function sample() {
 
 export default function App() {
   const { t } = useUI();
-  const [account, setAccount] = useState(() => (location.hash === '#demo' ? sample() : null));
-  const [page, setPage] = useState('home');
+  const [google, identify] = useState(enabled ? undefined : null);
+  const [transfer, stage] = useState(null);
+  useEffect(
+    () =>
+      watchAuth((user) => {
+        if (
+          user &&
+          (location.hash === '#demo' || sessionStorage.getItem('investiq:pin-active'))
+        ) {
+          sessionStorage.removeItem('investiq:pin-active');
+          leave();
+          return;
+        }
+        if (!user) {
+          stage(null);
+          try {
+            sessionStorage.removeItem('investiq:pin-active');
+          } catch {}
+        }
+        identify(user);
+      }),
+    [],
+  );
+  if (google === undefined) return <div className="syncWait">{t('Завантажую журнал…')}</div>;
+  if (google)
+    return (
+      <Cloud key={google.id} session={google} transfer={transfer} clear={() => stage(null)}>
+        {(cloud) => <Shell cloud={cloud} />}
+      </Cloud>
+    );
+  return <Shell stage={stage} />;
+}
+function Shell({ cloud, stage }) {
+  const { t } = useUI();
+  const [local, setAccount] = useState(() =>
+    !cloud && location.hash === '#demo' ? sample() : null,
+  );
+  const account = cloud || local;
+  const [page, setPage] = useState(
+    () => pages.find(([key]) => location.hash === '#' + key)?.[0] || 'home',
+  );
   const [exit, confirmExit] = useState(false);
   const [fault, setFault] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [pin, setPin] = useState(null);
+  const [localSaving, setSaving] = useState(false);
+  const saving = cloud ? cloud.disabled : localSaving;
+  const [pin, setPinValue] = useState(null);
+  function setPin(value) {
+    if (cloud) {
+      if (value) sessionStorage.setItem('investiq:pin-active', '1');
+      else sessionStorage.removeItem('investiq:pin-active');
+    }
+    setPinValue(value);
+  }
   const [locked, lock] = useState(false);
   const writing = useRef(false);
   useEffect(() => {
@@ -47,7 +96,7 @@ export default function App() {
     }
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
-  }, [account]);
+  }, [!!account]);
   useEffect(() => {
     if (!pin || locked) return;
     let timer,
@@ -79,6 +128,7 @@ export default function App() {
     history.replaceState(null, '', data.session.demo ? '#demo' : '#home');
   }
   async function change(book) {
+    if (cloud) return cloud.change(book);
     if (writing.current) return false;
     writing.current = true;
     setSaving(true);
@@ -97,7 +147,7 @@ export default function App() {
   }
   function logout() {
     if (writing.current) return;
-    if (account.session.provider === 'google') window.google?.accounts?.id?.disableAutoSelect();
+    if (cloud) return cloud.logout();
     confirmExit(false);
     setPin(null);
     lock(false);
@@ -136,17 +186,30 @@ export default function App() {
                 account.session.demo ? { ...account.session, name: t('Демо') } : account.session
               }
               askLogout={() => confirmExit(true)}
+              transfer={
+                enabled && account.session.provider === 'local'
+                  ? () => stage(account.book)
+                  : null
+              }
+              cancel={() => stage(null)}
             />
           )}
         </div>
       </header>
+      {cloud?.status}
       {fault && (
         <p className="fault" role="alert">
           {t(fault)}
         </p>
       )}
       {account ? (
-        <Workspace page={page} book={account.book} update={change} busy={saving} />
+        <Workspace
+          external={cloud?.external}
+          page={page}
+          book={account.book}
+          update={change}
+          busy={saving}
+        />
       ) : (
         <Auth onStart={start} onDemo={() => start(sample())} />
       )}

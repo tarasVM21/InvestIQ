@@ -507,3 +507,39 @@ html[data-theme='dark'] .workspace::before {
 .lockPage .button {
   width: 100%;
 }
+.google.syncLogin {
+  width: 100%;
+  min-height: 44px;
+  margin: 14px auto 24px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 6px;
+  text-align: center;
+}
+.syncHint {
+  text-align: center;
+  font-weight: 500;
+  color: var(--softTitle);
+}
+.cloudStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--smoke);
+  color: var(--success);
+  padding: 8px 14px;
+  text-align: center;
+  line-height: 1.45;
+}
+.cloudStatus:not([data-state='ok']) {
+  color: var(--warn);
+}
+.syncWait {
+  padding: 16vh 16px;
+  text-align: center;
+}
+.syncWait button {
+  margin: 22px 4px;
+}

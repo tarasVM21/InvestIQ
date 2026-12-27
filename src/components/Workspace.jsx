@@ -100,7 +100,7 @@ function Period({ month, select }) {
   );
 }
 
-export default function Workspace({ book, page, update, busy }) {
+export default function Workspace({ book, page, update, busy, external = 0 }) {
   const { t, code, lang, monthText } = useUI();
   const [month, select] = useState(thisMonth);
   const [kind, toggle] = useState('expense');
@@ -162,8 +162,8 @@ export default function Workspace({ book, page, update, busy }) {
               <h1>{t(title)}</h1>
               {page !== 'portfolio' && <Period month={month} select={select} />}
             </div>
-            {page === 'plan' && <Planner key={month + code} {...shared} />}
-            {page === 'portfolio' && <Portfolio {...shared} />}
+            {page === 'plan' && <Planner key={month + code + external} {...shared} />}
+            {page === 'portfolio' && <Portfolio key={external} {...shared} />}
             {page === 'assistant' && <Assistant key={month + lang + code} {...shared} />}
           </>
         )}

@@ -39,6 +39,9 @@ export default defineConfig(({ mode }) => {
     plugins: [appAssets(), loadPartials(), react()],
     build: {
       rollupOptions: {
+        output: {
+          manualChunks: { firebase: ['firebase/app', 'firebase/auth', 'firebase/database'] },
+        },
         input: {
           site: resolve('index.html'),
         },

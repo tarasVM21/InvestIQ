@@ -54,7 +54,7 @@ export function appAssets() {
             (n) =>
               n.endsWith('.css') ||
               n.endsWith('.svg') ||
-              /^(?:index|site|google|Panel|Tools|Planner|Portfolio|Assistant|Extras)-.+\.js$/.test(
+              /^(?:index|site|firebase|google|Panel|Tools|Planner|Portfolio|Assistant|Extras)-.+\.js$/.test(
                 n,
               ) ||
               /-(latin|cyrillic)-wght-/.test(n),

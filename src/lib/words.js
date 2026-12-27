@@ -166,10 +166,70 @@ export const words = {
     'Buchungen nicht verfügbar. Prüfe den Browserspeicher.',
     'Unable to open entries. Check browser storage.',
   ],
-  'Вхід через Google ще не налаштовано': [
-    'Google-Anmeldung ist noch nicht eingerichtet',
-    'Google sign-in is not set up yet',
+  'Один журнал на телефоні та ноутбуці': [
+    'Ein Haushaltsbuch für Handy und Laptop',
+    'One ledger on your phone and laptop',
   ],
+  'Локальний профіль зберігає записи в цьому браузері. Не вводьте пароль від пошти.': [
+    'Das lokale Profil speichert Buchungen in diesem Browser. Verwende nicht dein E-Mail-Passwort.',
+    'Local profiles save records in this browser. Never use your email password here.',
+  ],
+  'Дозвольте спливні вікна для InvestIQ.': [
+    'Erlaube Pop-ups für InvestIQ.',
+    'Allow pop-ups for InvestIQ.',
+  ],
+  'Вікно входу закрито.': ['Anmeldefenster geschlossen.', 'Sign-in window closed.'],
+  'Не вдалося увійти. Перевірте інтернет і спробуйте ще раз.': [
+    'Anmeldung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.',
+    'Unable to sign in. Check your connection and try again.',
+  ],
+  'Перенести до Google': ['Zu Google übertragen', 'Transfer to Google'],
+  'Журнал синхронізується між пристроями через Google-акаунт.': [
+    'Dein Haushaltsbuch wird über dein Google-Konto synchronisiert.',
+    'Your ledger syncs across devices with your Google account.',
+  ],
+  'Журнал змінився на іншому пристрої. Перевірте дані та повторіть дію.': [
+    'Auf einem anderen Gerät wurde etwas geändert. Prüfe die Daten und versuche es erneut.',
+    'The ledger changed on another device. Review the data and try again.',
+  ],
+  'Журнал досяг ліміту. Зміни не збережено.': [
+    'Speicherlimit erreicht. Änderungen wurden nicht gespeichert.',
+    'Ledger limit reached. Changes were not saved.',
+  ],
+  'Зміни не збережено. Перевірте з’єднання і повторіть дію.': [
+    'Änderungen nicht gespeichert. Prüfe die Verbindung und versuche es erneut.',
+    'Changes not saved. Check your connection and try again.',
+  ],
+  'Не вдалося завантажити журнал. Увійдіть знову.': [
+    'Das Haushaltsbuch konnte nicht geladen werden. Melde dich erneut an.',
+    'Could not load your ledger. Sign in again.',
+  ],
+  'Завантажую журнал…': ['Haushaltsbuch wird geladen…', 'Loading your ledger…'],
+  'Немає зв’язку. Дочекайтеся підключення.': [
+    'Offline. Warte auf die Verbindung.',
+    'Offline. Waiting for a connection.',
+  ],
+  'Зберігаю у хмарі…': ['Speichern in der Cloud…', 'Saving to cloud…'],
+  Синхронізовано: ['Synchronisiert', 'Synced'],
+  'У хмарі вже є журнал': [
+    'Ein Haushaltsbuch ist bereits vorhanden',
+    'There is already a cloud ledger',
+  ],
+  'Перенести журнал до Google?': [
+    'Haushaltsbuch zu Google übertragen?',
+    'Transfer your ledger to Google?',
+  ],
+  Перенести: ['Übertragen', 'Transfer'],
+  'Щоб уникнути дублювання, перенесення доступне лише до порожнього журналу. Обидві копії збережено.':
+    [
+      'Die Übertragung ist nur in ein leeres Haushaltsbuch möglich. Beide Datenbestände bleiben erhalten.',
+      'Only an empty ledger can receive a transfer. Both copies are unchanged.',
+    ],
+  'Скопіювати баланс, операції, план і портфель до цього акаунта? Локальна копія залишиться на пристрої.':
+    [
+      'Saldo, Buchungen, Plan und Portfolio in dieses Konto kopieren? Die lokale Kopie bleibt auf dem Gerät.',
+      'Copy your balance, transactions, plan and portfolio to this account? The local copy stays on this device.',
+    ],
   'Відкрити демо': ['Demo öffnen', 'Open demo'],
   Назад: ['Zurück', 'Back'],
   'Спробуйте демо або створіть локальний профіль з окремим паролем.': [

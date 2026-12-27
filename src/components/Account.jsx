@@ -1,3 +1,4 @@
+import GoogleSignIn from './GoogleSignIn';
 import { useUI } from '../UI';
 import { useState } from 'react';
 import { ChevronDown, LogOut } from 'lucide-react';
@@ -23,7 +24,7 @@ function Avatar({ session }) {
   );
 }
 
-export default function Account({ session, askLogout }) {
+export default function Account({ session, askLogout, transfer, cancel }) {
   const { t } = useUI();
   const [visible, show] = useState(false);
   const title = t(session.demo ? 'Демонстраційний профіль' : 'Мій профіль');
@@ -73,8 +74,11 @@ export default function Account({ session, askLogout }) {
           <p>
             {session.demo
               ? t('Демо зберігає приклади окремо від ваших записів.')
-              : t('Ваші операції зберігаються тільки в цьому браузері.')}
+              : session.provider === 'google'
+                ? t('Журнал синхронізується між пристроями через Google-акаунт.')
+                : t('Ваші операції зберігаються тільки в цьому браузері.')}
           </p>
+          {transfer && <GoogleSignIn transfer={transfer} cancel={cancel} />}
         </Modal>
       )}
     </div>
