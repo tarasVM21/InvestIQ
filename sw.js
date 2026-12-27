@@ -1,6 +1,6 @@
 const prefix = 'investiq-app-';
-const cacheName = prefix + "bfc1520b4f5faa";
-const files = ["./","./index.html","./app.webmanifest","./icon192.png","./icon512.png","./assets/favicon-CGRZtT3e.svg","./assets/google-CysdaRsu.js","./assets/index-C6xHUsg2.js","./assets/roboto-cyrillic-wght-normal-B1A98v68.woff2","./assets/roboto-latin-wght-normal-DPj_VGTy.woff2","./assets/site-Cm6zjS9Q.css","./assets/site-DvfoYKRc.js"];
+const cacheName = prefix + "bfc621aa25df0e";
+const files = ["./","./index.html","./app.webmanifest","./icon192.png","./icon512.png","./assets/favicon-CGRZtT3e.svg","./assets/firebase-IkVndByI.js","./assets/index-C6xHUsg2.js","./assets/roboto-cyrillic-wght-normal-B1A98v68.woff2","./assets/roboto-latin-wght-normal-DPj_VGTy.woff2","./assets/site-BoQYwsri.css","./assets/site-wwewtgWK.js"];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
