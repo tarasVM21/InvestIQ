@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'modern-normalize/modern-normalize.css';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/roboto';
 import './styles/base.css';
 import App from './App';
 
