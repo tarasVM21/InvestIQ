@@ -6,6 +6,7 @@ export default function Modal({
   children,
   onClose,
   onConfirm,
+  onSecondary = onClose,
   yes = 'Так',
   no = 'Ні',
   wide = false,
@@ -33,10 +34,10 @@ export default function Modal({
         <h2 id="modal-heading">{title}</h2>
         {children}
         <div className="buttonRow">
-          <button className="button orange" onClick={onConfirm}>
+          <button type="button" className="button orange" onClick={onConfirm}>
             {yes}
           </button>
-          <button className="button outline" onClick={onClose}>
+          <button type="button" className="button outline" onClick={onSecondary}>
             {no}
           </button>
         </div>

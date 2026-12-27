@@ -251,3 +251,27 @@
     margin: 20px auto 28px;
   }
 }
+.googleArea {
+  position: relative;
+  min-height: 40px;
+  margin: 20px auto 28px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.googleArea > * {
+  grid-area: 1 / 1;
+}
+.googleTarget {
+  width: 100%;
+  display: grid;
+  justify-content: center;
+}
+.googleArea button {
+  display: block;
+  margin: 5px auto 0;
+  color: #b24600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}

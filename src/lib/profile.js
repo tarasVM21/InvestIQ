@@ -5,6 +5,18 @@ const encode = (bytes) =>
 const decode = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 const random = (size) => crypto.getRandomValues(new Uint8Array(size));
 
+export async function accountId(provider, subject) {
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(subject));
+  return 'investiq:' + provider + ':' + encode(digest);
+}
+export async function readBook(raw, key) {
+  const json = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: decode(raw.iv) },
+    key,
+    decode(raw.data),
+  );
+  return JSON.parse(new TextDecoder().decode(json));
+}
 async function accountKey(password, salt) {
   const material = await crypto.subtle.importKey(
     'raw',
@@ -34,14 +46,16 @@ export async function persist(session, book) {
   );
   localStorage.setItem(
     session.id,
-    JSON.stringify({ iv: encode(iv), data: encode(data), salt: encode(session.salt) }),
+    JSON.stringify({
+      iv: encode(iv),
+      data: encode(data),
+      salt: session.salt ? encode(session.salt) : undefined,
+    }),
   );
 }
 export async function openProfile(email, password, register) {
   const normalized = email.trim().toLowerCase();
-  const id =
-    'investiq:local:' +
-    encode(await crypto.subtle.digest('SHA-256', encoder.encode(normalized)));
+  const id = await accountId('local', normalized);
   const saved = localStorage.getItem(id);
   if (register && saved) throw new Error('Цей профіль уже є в браузері. Натисни «Увійти».');
   if (!register && !saved)
@@ -49,16 +63,18 @@ export async function openProfile(email, password, register) {
   const raw = saved ? JSON.parse(saved) : null;
   const salt = raw ? decode(raw.salt) : random(16);
   const key = await accountKey(password, salt);
-  const session = { id, salt, key, name: normalized.split('@')[0] };
+  const session = {
+    id,
+    salt,
+    key,
+    email: normalized,
+    provider: 'local',
+    name: normalized.split('@')[0],
+  };
   let book = emptyBook();
   if (raw) {
     try {
-      const json = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: decode(raw.iv) },
-        key,
-        decode(raw.data),
-      );
-      book = JSON.parse(new TextDecoder().decode(json));
+      book = await readBook(raw, key);
     } catch {
       throw new Error('Неправильний пароль для цього профілю.');
     }

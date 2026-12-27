@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^6.0.1",
+    "idb-keyval": "^6.3.0",
+    "jose": "^6.3.1",
     "lucide-react": "^1.96.0",
     "modern-normalize": "^3.0.1",
     "react": "^19.3.1",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.2.0",
+    "fake-indexeddb": "^6.2.9",
     "prettier": "^3.10.3",
     "vite": "^7.3.8"
   }

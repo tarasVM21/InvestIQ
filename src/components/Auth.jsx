@@ -1,13 +1,27 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { openProfile } from '../lib/profile';
-import google from '../images/google.svg';
-import Modal from './Modal';
+import GoogleSignIn from './GoogleSignIn';
 
 export default function Auth({ onStart, onDemo }) {
   const [errors, setErrors] = useState({});
   const [busy, working] = useState(false);
-  const [googleInfo, setInfo] = useState(false);
-  async function submit(event) {
+  const pending = useRef(false);
+  async function login(open) {
+    if (pending.current) return;
+    pending.current = true;
+    working(true);
+    setErrors({});
+    try {
+      onStart(await open());
+    } catch (e) {
+      setErrors({
+        form: e.name === 'Error' ? e.message : 'Не вдалося відкрити профіль. Спробуйте демо.',
+      });
+      pending.current = false;
+      working(false);
+    }
+  }
+  function submit(event) {
     event.preventDefault();
     const register = event.nativeEvent.submitter?.value === 'register';
     const form = new FormData(event.currentTarget);
@@ -16,23 +30,12 @@ export default function Auth({ onStart, onDemo }) {
     const required = 'Це обов’язкове поле';
     const next = {};
     if (!email) next.email = required;
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Вкажи коректну адресу';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Вкажіть коректну адресу';
     if (!password) next.password = required;
     else if (password.length < 8) next.password = 'Щонайменше 8 символів';
     setErrors(next);
     if (Object.keys(next).length || busy) return;
-    working(true);
-    try {
-      onStart(await openProfile(email, password, register));
-    } catch (e) {
-      setErrors({
-        form:
-          e.name === 'Error'
-            ? e.message
-            : 'Не вдалося відкрити сховище браузера. Спробуй демо.',
-      });
-      working(false);
-    }
+    login(() => openProfile(email, password, register));
   }
   return (
     <main className="welcome">
@@ -42,12 +45,8 @@ export default function Auth({ onStart, onDemo }) {
           <p>Smart Finance</p>
         </div>
         <form className="authCard" noValidate onSubmit={submit} aria-label="Вхід і реєстрація">
-          <p>Вхід через Google у навчальній версії поки недоступний</p>
-          <button className="google" type="button" onClick={() => setInfo(true)}>
-            <img alt="" width="20" height="20" src={google} />
-            Google
-          </button>
-          <p>Увійдіть за допомогою електронної пошти й пароля або зареєструйтеся</p>
+          <GoogleSignIn onLogin={login} onDemo={onDemo} busy={busy} />
+          <p>Локальний профіль з електронною поштою та окремим паролем</p>
           <label className="loginField">
             <span>{errors.email && <b>*</b>}Електронна пошта:</span>
             <input
@@ -95,25 +94,10 @@ export default function Auth({ onStart, onDemo }) {
             Демо без реєстрації
           </button>
           <p className="profileNote">
-            Навчальний профіль лише в цьому браузері. Використовуйте тестовий пароль.
+            Записи зберігаються лише в цьому браузері. Не вводьте тут пароль від пошти.
           </p>
         </form>
       </div>
-      {googleInfo && (
-        <Modal
-          title="Вхід через Google"
-          yes="Відкрити демо"
-          no="Назад"
-          onConfirm={onDemo}
-          onClose={() => setInfo(false)}
-          wide
-        >
-          <p>
-            Google не підключено до навчальної версії. Можна відкрити демо з прикладами або
-            створити локальний профіль.
-          </p>
-        </Modal>
-      )}
     </main>
   );
 }
